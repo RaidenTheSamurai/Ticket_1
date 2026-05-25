@@ -10,17 +10,17 @@ namespace Ticket_1
         }
     }
 
-    internal class Tranee
+    internal class Trainee
     {
         public Guid ID { get; } = Guid.NewGuid();
 
         private string _name = "Undefined";
-        public required string Name
+        public string Name
         {
             get => _name;
             set
             {
-                if (!string.IsNullOrEmpty(value))
+                if (!string.IsNullOrWhiteSpace(value))
                 {
                     _name = value;
                 }
@@ -50,16 +50,19 @@ namespace Ticket_1
         }
         public bool Status { get; set; } = true;
 
-        public Tranee(string name, int age, double bodyWeight, bool status)
+        public Trainee(string name, int age, double bodyWeight)
         {
             Name = name;
             if (age > 16 && age < 100)
             {
                 Age = age;
             }
+            else
+            {
+                throw new ArgumentOutOfRangeException("Age must be between 16 and 100.");
+            }
 
             BodyWeight = bodyWeight;
-            Status = status;
         }
     }
 }
